@@ -18,6 +18,10 @@ python scripts/run_quality_gate.py
 
 Dependency updates are managed by Renovate. Do not add Dependabot configuration
 or silently broaden the pinned ecosystem scope.
+The hosted App is the single proposal authority. The historical bootstrap workflow
+now runs only the immutable shared read-only configuration validator; it does not
+create dependency branches or PRs. Hosted operation and entitlement are evidenced
+separately from configuration validity.
 
 ## Game capability intake
 

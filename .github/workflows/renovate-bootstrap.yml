@@ -1,44 +1,16 @@
 name: Renovate bootstrap cycle
-
+# The hosted Renovate App is the dependency proposal authority; this job only validates config.
 on:
+  pull_request:
+    paths: [renovate.json, .github/workflows/renovate-bootstrap.yml]
+  push:
+    branches: [main]
+    paths: [renovate.json, .github/workflows/renovate-bootstrap.yml]
   workflow_dispatch:
-    inputs:
-      log_level:
-        description: Renovate log verbosity for this manual cycle
-        required: false
-        default: info
-        type: choice
-        options:
-          - info
-          - debug
-
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-
-concurrency:
-  group: renovate-bootstrap-${{ github.repository }}
-  cancel-in-progress: false
-
+  contents: read
 jobs:
   renovate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      LOG_LEVEL: ${{ inputs.log_level }}
-      RENOVATE_ONBOARDING: "false"
-      RENOVATE_PLATFORM: github
-      RENOVATE_REPOSITORIES: '["edithatogo/new-drug-reimbursement-game"]'
-      RENOVATE_REQUIRE_CONFIG: required
-    steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-        with:
-          egress-policy: audit
-
-      - name: Run one repository-scoped Renovate cycle
-        uses: renovatebot/github-action@e09d604f8f803bb527bd8321ed5be06c460b8682 # v46.2.2
-        with:
-          renovate-version: 44.35.4
-          token: ${{ secrets.GITHUB_TOKEN }}
+    uses: edithatogo/renovate-config/.github/workflows/validate.yml@1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1
+    with:
+      config-path: renovate.json
