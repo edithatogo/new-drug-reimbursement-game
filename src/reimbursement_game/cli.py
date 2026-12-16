@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("evaluate", "scenario", "equilibrium", "uogto", "kairos"):
         command = sub.add_parser(name)
         command.add_argument("case")
-    sweep_command = sub.add_parser("sweep", help="generate scenario sweep figures")
+    sweep_command = sub.add_parser("sweep", help="generate scenario sweep figures and CSV data")
     sweep_command.add_argument("--output-dir", default="docs/figures", help="target figure output directory")
     evidence_command = sub.add_parser("evidence")
     evidence_command.add_argument("packet")
@@ -66,6 +66,7 @@ def main(argv: list[str] | None = None) -> int:
                 "status": "success",
                 "output_dir": str(output_dir),
                 "generated_figures": [str(path) for path in paths],
+                "generated_data": [str(path.with_suffix(".csv")) for path in paths],
             }
         )
         return 0
