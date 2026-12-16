@@ -9,7 +9,7 @@
     ".github/ISSUE_TEMPLATE/bug_report.md": "1e8fdba4c9a3441dec8d8cec77410a1f8d8f87deabc70e5f21ab9b6c46ef672a",
     ".github/ISSUE_TEMPLATE/feature_request.md": "9bc7f070f41117b6829eff526e537da9823240531257bc8af8a75f65cc1bbe6f",
     ".github/pull_request_template.md": "bd3cff8fbdaab58dfd58ca93862cc4a2be180c0d93137dffd4ce7f157e840cec",
-    ".github/workflows/ci.yml": "264a30fb4a316a4ca35c230e379f00deb87b3c73759594d0119b7bc24e0231c8",
+    ".github/workflows/ci.yml": "c817081da58f5043923a04f4d5d3a43017ec4ce07f01e00ce22acaa516e834ce",
     ".github/workflows/dependency-review.yml": "c7a35622e1a5a207c0d8fe71ad570c27f4f972bb03d3f7e2fe56e92736c7028e",
     ".github/workflows/sbom.yml": "2586d35e373b0f1215373ce875e1880c846d2f8df5a10ebb4afa50c1ec0213c3",
     ".github/workflows/scorecard.yml": "514b38dbd7eaa078d76a77c15e156efdddecb4ff71541e1af786c2bb8d45720e",
@@ -17,7 +17,7 @@
     "CONTRIBUTING.md": "84e027feac5d54c657b245af273271784e0220f692bffffe539910a734af05ba",
     "SECURITY.md": "bbeffbfdd9de1c0bade993012024bb249bfc6a64a39a380d035dcc482f7788f2",
     "codecov.yml": "b8fc4b59a61218296bbfb9fd62c521d25ce05e30d9c7c07843c92040a8ed5db3",
-    "renovate.json": "cdb57200b526a41ac61af1c2de3f86413d76acb353e7b2c9036f906ed5a569cd",
+    "renovate.json": "ee44beeb467ed79b02a3f1be290140fe003d930e5f3b52b2a32b2d65eaa47460",
     "security-insights.yml": "c0383f0b92f5c730e85c395f422b5a899cd80d06b7d96b01c167957fa08bc401"
   },
   "schema": "repository-hardening-receipt/v1",
