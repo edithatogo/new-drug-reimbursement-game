@@ -1,7 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>edithatogo/renovate-config"],
-  "dependencyDashboard": true,
+  "extends": ["github>edithatogo/renovate-config", ":dependencyDashboard"],
   "vulnerabilityAlerts": {
     "enabled": false
   },
