@@ -7,8 +7,8 @@ rust-version.workspace = true
 repository.workspace = true
 
 [dependencies]
-paignia-core = { git = "https://github.com/edithatogo/paignia", rev = "12b22ce7571b9c590405bf53c2c1c5862b49cd64", version = "0.1.0" }
-paignia-solve = { git = "https://github.com/edithatogo/paignia", rev = "12b22ce7571b9c590405bf53c2c1c5862b49cd64", version = "0.1.0" }
+paignia-core = { git = "https://github.com/edithatogo/paignia", rev = "a04a19da06cc50e310a172574ed66f62000b891a", version = "0.1.0" }
+paignia-solve = { git = "https://github.com/edithatogo/paignia", rev = "a04a19da06cc50e310a172574ed66f62000b891a", version = "0.1.0" }
 
 [lints]
 workspace = true
