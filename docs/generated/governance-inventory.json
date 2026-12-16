@@ -38,7 +38,7 @@
     "python_optional_dependencies": {
       "dev": [
         "basedpyright==1.39.10",
-        "build==1.5.0",
+        "build==1.6.1",
         "matplotlib==3.11.2",
         "numpy>=2.0",
         "pytest-cov==7.1.0",
