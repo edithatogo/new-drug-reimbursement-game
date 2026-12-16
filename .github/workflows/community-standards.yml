@@ -17,4 +17,4 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Audit community standards
-        uses: edithatogo/repository-standards/.github/actions/community-standards@c94109daaf7cecf29c678c6184d954aa08aa47a6
+        uses: edithatogo/repository-standards/.github/actions/community-standards@c94109daaf7cecf29c678c6184d954aa08aa47a6 # main

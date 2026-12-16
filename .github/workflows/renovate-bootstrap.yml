@@ -11,6 +11,6 @@ permissions:
   contents: read
 jobs:
   renovate:
-    uses: edithatogo/renovate-config/.github/workflows/validate.yml@1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1
+    uses: edithatogo/renovate-config/.github/workflows/validate.yml@1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1 # main
     with:
       config-path: renovate.json
