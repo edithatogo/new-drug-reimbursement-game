@@ -8,6 +8,8 @@ This module provides data generation and plotting helpers for:
 
 from __future__ import annotations
 
+import csv
+from collections.abc import Iterable
 from pathlib import Path
 
 from .application_games import solve_game1_bargaining
@@ -19,6 +21,16 @@ from .chapter7 import (
     evaluate_chapter7_scenario,
 )
 from .research_extensions import settle_managed_entry
+
+
+def _write_csv(
+    output_path: Path, headings: tuple[str, ...], rows: Iterable[Iterable[object]],
+) -> None:
+    """Save the plotted values as a text alternative beside the figure."""
+    with output_path.with_suffix(".csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(headings)
+        writer.writerows(rows)
 
 
 def generate_chapter7_comparison_figure(output_path: Path) -> None:
@@ -102,9 +114,9 @@ def generate_chapter7_comparison_figure(output_path: Path) -> None:
 
     fig, ax = plt.subplots(figsize=(8, 5), dpi=300)
     ax.plot(costs, s1_nebh, label="Scenario 1: Expandable Efficient", color="#1f77b4", linewidth=2)
-    ax.plot(costs, s2_nebh, label="Scenario 2: Fixed Efficient", color="#ff7f0e", linewidth=2)
-    ax.plot(costs, s3_nebh, label="Scenario 3: Fixed Allocative Inefficiency", color="#2ca02c", linewidth=2)
-    ax.plot(costs, s4_nebh, label="Scenario 4: Fixed Technical Investment", color="#d62728", linewidth=2, linestyle="--")
+    ax.plot(costs, s2_nebh, label="Scenario 2: Fixed Efficient", color="#a65e00", linewidth=2, linestyle="--")
+    ax.plot(costs, s3_nebh, label="Scenario 3: Fixed Allocative Inefficiency", color="#2ca02c", linewidth=2, linestyle=":")
+    ax.plot(costs, s4_nebh, label="Scenario 4: Fixed Technical Investment", color="#d62728", linewidth=2, linestyle="-.")
 
     ax.axhline(0, color="gray", linestyle=":", linewidth=1, label="Indifference (NEBH = 0)")
     ax.set_title("Pekarsky Chapter 7: Net Health Benefit across Budget Scenarios", fontsize=12, fontweight="bold")
@@ -117,6 +129,12 @@ def generate_chapter7_comparison_figure(output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path)
     plt.close(fig)
+    _write_csv(
+        output_path,
+        ("incremental_cost_gbp", "scenario_1_nebh_qaly", "scenario_2_nebh_qaly",
+         "scenario_3_nebh_qaly", "scenario_4_nebh_qaly"),
+        zip(costs, s1_nebh, s2_nebh, s3_nebh, s4_nebh, strict=True),
+    )
 
 
 def generate_game_equilibria_figure(output_path: Path) -> None:
@@ -148,7 +166,7 @@ def generate_game_equilibria_figure(output_path: Path) -> None:
 
     fig, ax = plt.subplots(figsize=(8, 5), dpi=300)
     ax.plot(bargaining_shares, firm_rents, label="Manufacturer Economic Rent (£)", color="#9467bd", linewidth=2)
-    ax.plot(bargaining_shares, institution_benefits, label="Health System Net Benefit (£-equiv)", color="#17becf", linewidth=2)
+    ax.plot(bargaining_shares, institution_benefits, label="Health System Net Benefit (£-equiv)", color="#007b83", linewidth=2, linestyle="--")
 
     ax.set_title("Pekarsky Game 1: Surplus Division by Manufacturer Bargaining Power", fontsize=12, fontweight="bold")
     ax.set_xlabel("Manufacturer Bargaining Share (alpha)", fontsize=10)
@@ -160,6 +178,12 @@ def generate_game_equilibria_figure(output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path)
     plt.close(fig)
+    _write_csv(
+        output_path,
+        ("manufacturer_bargaining_share", "manufacturer_rent_gbp",
+         "institution_net_benefit_gbp_equivalent"),
+        zip(bargaining_shares, firm_rents, institution_benefits, strict=True),
+    )
 
 
 def generate_ced_valuation_figure(output_path: Path) -> None:
@@ -209,10 +233,15 @@ def generate_ced_valuation_figure(output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path)
     plt.close(fig)
+    _write_csv(
+        output_path,
+        ("rebate_rate", "monitoring_passed_net_price_gbp", "monitoring_failed_net_price_gbp"),
+        zip(rebate_rates, net_prices_passed, net_prices_failed, strict=True),
+    )
 
 
 def generate_all_figures(output_dir: Path) -> list[Path]:
-    """Generate all analytical figures and return their file paths."""
+    """Generate figures with matching CSV alternatives; return the figure paths."""
     output_dir.mkdir(parents=True, exist_ok=True)
     fig1 = output_dir / "figure1_chapter7_scenarios_frontier.png"
     fig2 = output_dir / "figure2_game_theoretic_pricing_equilibria.png"
