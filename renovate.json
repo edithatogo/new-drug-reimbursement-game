@@ -2,7 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>edithatogo/renovate-config", ":dependencyDashboard"],
   "vulnerabilityAlerts": {
-    "enabled": false
+    "enabled": true,
+    "automerge": false,
+    "platformAutomerge": false
+  },
+  "pre-commit": {
+    "enabled": true
   },
   "rebaseWhen": "behind-base-branch",
   "rangeStrategy": "pin",
@@ -23,11 +28,54 @@
     {
       "matchManagers": ["github-actions"],
       "pinDigests": true,
-      "automerge": false
+      "automerge": false,
+      "platformAutomerge": false
     },
     {
       "matchManagers": ["cargo", "pep621"],
       "automerge": false
+    },
+    {
+      "description": "Resolve signed Paignia v-tags without changing the qualified Cargo version or revision; adoption still requires the coupled ecosystem and consumer receipts",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchDatasources": [
+        "git-refs"
+      ],
+      "matchPackageNames": [
+        "https://github.com/edithatogo/paignia"
+      ],
+      "matchFileNames": [
+        "crates/new-drug-reimbursement-game/Cargo.toml"
+      ],
+      "extractVersion": "^v(?<version>.*)$",
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Preserve the historical T19 replay fixture and its hashed manifest, lockfile and response; requalification is a separate reviewed consumer change",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchDatasources": [
+        "git-refs"
+      ],
+      "matchPackageNames": [
+        "https://github.com/edithatogo/paignia"
+      ],
+      "matchFileNames": [
+        "verification/paignia-static-v1/Cargo.toml"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Review updates to executable pre-commit hooks",
+      "matchManagers": [
+        "pre-commit"
+      ],
+      "automerge": false,
+      "platformAutomerge": false
     }
   ]
 }
