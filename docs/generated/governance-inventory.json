@@ -38,13 +38,13 @@
     "python_optional_dependencies": {
       "dev": [
         "basedpyright==1.40.2",
-        "build==1.5.0",
+        "build==1.6.1",
         "matplotlib==3.11.2",
         "numpy>=2.0",
         "pytest-cov==7.1.0",
         "pytest==9.1.1",
         "ruff==0.17.5",
-        "ty==0.0.73"
+        "ty==0.0.115"
       ],
       "voiage": [
         "voiage==3.1.0"
