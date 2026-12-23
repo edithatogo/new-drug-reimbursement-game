@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools==84.1.0", "wheel==0.48.0"]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -19,7 +19,7 @@ dependencies = []
 # deterministic PEA core can run offline and so repository checkout order is
 # controllable through ecosystem.lock.toml.
 voiage = ["voiage==3.1.0"]
-dev = ["basedpyright==1.40.2", "build==1.6.1", "matplotlib==3.11.2", "numpy>=2.0", "pytest==9.1.1", "pytest-cov==7.1.0", "ruff==0.17.5", "ty==0.0.115"]
+dev = ["basedpyright==1.40.2", "build==1.6.1", "matplotlib==3.11.2", "numpy>=2.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.8", "ty==0.0.115"]
 
 [project.scripts]
 ndr-game = "reimbursement_game.cli:main"
