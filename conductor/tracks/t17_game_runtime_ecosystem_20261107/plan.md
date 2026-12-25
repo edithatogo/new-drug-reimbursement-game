@@ -1,392 +1,298 @@
-# T17 implementation plan — execution pending
+# T17 application plan — Paignia consumer and valuation
 
-Each leaf changes one behavior and touches at most five files. Paths are
-repository-relative unless prefixed with a consumer name. New paths and test
-targets below are explicitly **future**: create the test first, observe the
-distinguishing failure, then implement the behavior. A nonexistent target or a
-filtered Cargo run with zero matching tests is not a pass. If a leaf needs more
-files or another behavior, split it into a linked leaf before implementation.
+The provider's fourteen implementation leaves now live in
+[Paignia T17](https://github.com/edithatogo/paignia/tree/main/conductor/tracks/t17_game_runtime_ecosystem_20261107).
+This repository owns only T17.09 and T17.11. The original seventeen IDs and PN
+aliases remain in the handoff table below; historical evidence stays in Git.
+Routine work uses focused checks and coherent review, with no repeated human
+approval loop. No package-release or scientific method is completed by this move.
 
-`local` means routine implementation, diff review, and focused checks.
-`specialist` adds independent agent review at the named numerical or public
-contract boundary. Neither label adds a repeated human approval gate. Before a
-phase closes, record exact command results and relevant CI once; rerun broader
-checks only for an identified risk or required repository gate. Provider pin
-changes require their own qualified migration leaf, not a hidden extra edit.
+## Active application leaves
 
-The receiving handoff is [issue 100](https://github.com/edithatogo/new-drug-reimbursement-game/issues/100),
-coordinated with [Innovate PR 570, G01–G04](https://github.com/edithatogo/innovate/pull/570).
-Kairos `K01.games` supplies `conductor/contracts/game-extraction-map.md`;
-`K01.port` supplies `conductor/contracts/game-execution-port.md`. Their contracts
-are proposed in [Kairos PR 382](https://github.com/edithatogo/kairos/pull/382);
-they are inputs, not evidence that this package or adapter already exists.
+### [x] T17.09 — qualify the reimbursement application as a Paignia consumer
 
-Dependency lines control execution; phase headings group related work. The
-bounded static path is T17.01–T17.03, two selected real consumer cases in
-T17.09–T17.10, then T17.12. It does not require the optional native adapter or
-all future numerical methods. Additional capabilities require their own named
-receipts. All leaves remain pending; partial qualification does not close T17.
+- Behavior: consume one immutable Paignia revision, construct the application
+  game locally, and retain an independently checkable result.
+- Dependency: the qualified Paignia T17.03 archives and the finite
+  perfect-information static profile.
+- Accepted source: the [Chapter 8 application case](../../../docs/architecture/paignia-chapter8-application.md)
+  merged in [#114](https://github.com/edithatogo/new-drug-reimbursement-game/pull/114).
+  The earlier `paignia_static_game` smoke remains a source-integration control.
+- Bounded execution slices (each at most five files):
+  1. Remove the four tracked files in the transferred core package; keep its
+     source history and Paignia notices/provenance.
+  2. Remove the four tracked files in the transferred solve package; no parallel
+     compatibility implementation remains.
+  3. Change `Cargo.toml`, the application manifest, `Cargo.lock`,
+     `ecosystem.lock.toml` and the discovery inventory test (5 files) to the same
+     actual immutable Paignia revision. Never fabricate a commit or use `main`.
+  4. Update `extraction-manifest.json`, `scripts/validate_extraction.py` and
+     `tests/test_paignia_dependency.py` to reject local cores, mutable refs,
+     mismatched package revisions and lockfile drift.
+  5. Run native workspace/application tests and record exact results in this
+     plan/metadata. External packaged-artifact release acceptance is still open.
+- Checks: `python scripts/validate_extraction.py`, `python -m unittest discover
+  -s tests -p 'test_paignia_dependency.py'`, `cargo test --workspace --locked`,
+  and `cargo test --locked -p new-drug-reimbursement-game --test paignia_static_game`.
+  Require nonzero native tests and compare independent analytic outcomes.
+- Qualification boundary: source-tree/git-revision execution is useful consumer
+  evidence, not registry release, the second application receipt or S01–S04
+  completion. Only numerical/native capabilities actually used add prerequisites.
 
-## Phase A — package boundary
+#### T17.09.result — reject an unsupported or incomplete result
 
-### [ ] T17.01 — expose a versioned generic game/result contract
-
-- Behavior: validate the declared semantic and result schema version, rejecting
-  unsupported versions explicitly while preserving UOGTO identifiers.
-- Depends on: T02's existing bounded implementation; no new provider pin.
-- Execution: specialist, public contract and UOGTO semantics.
-- Files (4): `crates/uogto-game-core/src/lib.rs`,
-  `crates/uogto-game-core/tests/runtime_contract.rs` (future),
-  `docs/architecture/game-runtime-contract-v1.md` (future),
-  `fixtures/conformance/game-runtime-contract-v1.json` (future).
-- Check: `cargo test --locked -p uogto-game-core --test runtime_contract`
-  (future target); include unknown-version and unsupported-representation cases.
-  Freeze the supported representation independently of ECS, plus specification,
-  instance, session, policy and trace identity. Declare chance-zero/mass rules,
-  complete versus intentional sparse-zero payoffs, tolerance and tie selection.
-  Include the observed string/generational-ID and semantic conversion negatives
-  from the source map. A stable result names algorithm/version, supported class,
-  status and residuals; backend diagnostics are optional. Solver diagnostic
-  traces and realized causal traces are different record types. Core references
-  no Kairos state, clock or simulation RNG; unknown information structures reject.
-
-### [ ] T17.02 — reject Kairos in the static package dependency closure
-
-- Behavior: fail the boundary guard if either generic crate gains a direct or
-  transitive Kairos dependency; permit it only in the optional adapter package.
-- Depends on: T17.01.
-- Execution: local.
-- Files (3): `scripts/validate_extraction.py`, `tests/test_extraction.py`
-  (future), `.github/workflows/ci.yml`.
-- Checks: `python -m unittest discover -s tests -p 'test_extraction.py'`
-  (future suite), `python scripts/validate_extraction.py`, and
-  `cargo test --locked -p uogto-game-core -p uogto-game-solve` (existing packages).
-  The guard must inspect Cargo's resolved dependency graph and reject a seeded
-  transitive violation, not just search top-level manifest strings. Inspect
-  normal/build dependencies under the supported default, minimal and optional
-  feature profiles; include a violation hidden behind an optional feature or
-  build dependency. Keep optimization in solver/backend scope and avoid making
-  semantic tooling, serialization or native integration mandatory in game core.
-
-### [ ] T17.03 — consume the packaged crates outside this workspace
-
-- Behavior: build a standalone consumer from local package artifacts without
-  importing application code or relying on the provider source tree.
-- Depends on: T17.02.
-- Execution: local; preserve the agreed public contract.
-- Files (5): `crates/uogto-game-core/Cargo.toml`,
-  `crates/uogto-game-solve/Cargo.toml`, `Cargo.lock`,
-  `scripts/validate_game_packages.py` (future),
-  `tests/test_game_packages.py` (future).
-- Checks: `cargo test --locked -p uogto-game-core -p uogto-game-solve`;
-  `python scripts/validate_game_packages.py` (future helper). The helper must
-  unpack the produced artifacts into a temporary standalone consumer, resolve
-  their local artifact dependency explicitly, run `cargo generate-lockfile
-  --manifest-path <temporary-consumer>/Cargo.toml`, then run `cargo test --locked
-  --manifest-path <temporary-consumer>/Cargo.toml`. Make the provider checkout
-  unavailable and exercise every advertised feature profile with nonzero tests.
-  Include transferred generated sources/fixtures inside their package, or mark
-  that feature unsupported: Kairos's current external `include!` and ontology
-  fixture paths must not survive accidentally. Qualify the selected compiler
-  profile against the declared MSRV rather than assuming Kairos's 1.99 and this
-  workspace's 1.75 declarations are interchangeable. Record artifact hashes;
-  no publication or repository extraction is part of this leaf.
-
-## Phase B — inherited numerical methods
-
-These leaves own the corrected generic implementations, coordinated with Kairos
-Track 110's source regressions and transfer/retirement decisions. Do not maintain
-two corrected solver implementations. A bounded release may leave S01–S04
-pending and explicitly unsupported; any advertised method must complete its own
-oracle and result contract. Exclusion is not scientific completion.
-
-### [ ] T17.04 — implement the declared four-stage replicator step (S01)
-
-- Behavior: advance supported continuous replicator dynamics by the declared
-  four-stage RK4 update, retaining the legacy Euler result under its own version.
-- Depends on: T17.01; exact upstream API/caller inventory recorded first.
-- Execution: specialist, numerical integration.
-- Files (4): `crates/uogto-game-solve/src/lib.rs`,
-  `crates/uogto-game-solve/src/replicator.rs` (future),
-  `crates/uogto-game-solve/tests/replicator_rk4.rs` (future),
-  `docs/validation/replicator-rk4.md` (future).
-- Check: `cargo test --locked -p uogto-game-solve --test replicator_rk4`
-  (future target). Use analytic logistic evolution and step-refinement order;
-  include time-varying fitness, discontinuity handling, positivity/conservation,
-  and a negative control that fails for Euler relabelled as RK4.
-
-### [ ] T17.05 — return a qualified mixed-Nash result (S02)
-
-- Behavior: solve the explicitly supported game class with the named mixed-Nash
-  algorithm, returning explicit unsupported/nonconverged statuses elsewhere.
-- Depends on: T17.01; exact upstream API/caller inventory recorded first.
-- Execution: specialist, equilibrium algorithms.
-- Files (5): `crates/uogto-game-solve/src/lib.rs`,
-  `crates/uogto-game-solve/src/mixed_nash.rs` (future),
-  `crates/uogto-game-solve/tests/mixed_nash.rs` (future),
-  `fixtures/conformance/mixed-nash-v1.json` (future),
-  `docs/validation/mixed-nash.md` (future).
-- Check: `cargo test --locked -p uogto-game-solve --test mixed_nash`
-  (future target). Freeze independent fixtures and residual tolerances for
-  dominance, matching pennies, coordination, degeneracy, multiple equilibria,
-  and rectangular games. Include the upstream dominant-action counterexample.
-  Account explicitly for support-enumeration and Lemke–Howson promises; an
-  unimplemented algorithm stays unsupported, never silently substituted.
-
-### [ ] T17.06 — solve the declared correlated-equilibrium program (S03)
-
-- Behavior: return a distribution satisfying the actual incentive constraints
-  and declared objective, with solver status and residuals.
-- Depends on: T17.01; qualified solver-backend decision before dependency work.
-- Execution: specialist, optimization and equilibrium constraints.
-- Files (5): `crates/uogto-game-solve/src/lib.rs`,
-  `crates/uogto-game-solve/src/correlated_equilibrium.rs` (future),
-  `crates/uogto-game-solve/tests/correlated_equilibrium.rs` (future),
-  `fixtures/conformance/correlated-equilibrium-v1.json` (future),
-  `docs/validation/correlated-equilibrium.md` (future).
-- Check: `cargo test --locked -p uogto-game-solve --test correlated_equilibrium`
-  (future target). Compare feasibility, incentive residuals, and objective with
-  independent solutions, including a case distinguishing a correlated optimum
-  from a product distribution. Evaluate existing Clarabel capability before
-  custom optimization; any dependency/lock change gets a separate bounded leaf.
-
-### [ ] T17.07 — train CFR/CFR+ on a supported information-set graph (S04)
-
-- Behavior: update a policy on general supported information sets using the
-  declared CFR variant rather than a hard-coded Kuhn-game implementation.
-- Depends on: T17.01 and T17.17; exact upstream API/caller inventory recorded first.
-- Execution: specialist, extensive-game semantics and regret minimization.
-- Files (5): `crates/uogto-game-solve/src/lib.rs`,
-  `crates/uogto-game-solve/src/cfr.rs` (future),
-  `crates/uogto-game-solve/tests/cfr_information_sets.rs` (future),
-  `fixtures/conformance/cfr-reference-v1.json` (future),
-  `docs/validation/cfr.md` (future).
-- Check: `cargo test --locked -p uogto-game-solve --test cfr_information_sets`
-  (future target). Validate legal actions, chance weighting, imperfect-recall
-  rejection, and Kuhn/Leduc value and exploitability against pinned independent
-  references across iteration counts. Keep game-specific helpers separate.
-
-## Phase C — optional execution and representation gaps
-
-### [ ] T17.08 — execute a supported game trace through the Rust Kairos adapter
-
-- Behavior: translate the supported game execution plan into actual native
-  Kairos events for one selected policy/chance path.
-- Depends on: T17.01–T17.03, T17.14 and accepted `K01.port`/Kairos provider
-  contracts under the deferred scientific-consumer track; pin qualification
-  remains separate. This is not a static package prerequisite.
-- Execution: specialist, public execution contract.
-- Files (5): `Cargo.toml`, `Cargo.lock`,
-  `crates/uogto-game-kairos/Cargo.toml` (future),
-  `crates/uogto-game-kairos/src/lib.rs` (future),
-  `crates/uogto-game-kairos/tests/native_replay.rs` (future).
-- Check: `cargo test --locked -p uogto-game-kairos --test native_replay`
-  (future package/target). A tiny two-action/one-chance case dispatches only the
-  chosen causal path. `Solution.trace` includes postorder hypothetical branches:
-  preserving it for diagnostics must never schedule those alternatives or treat
-  expected payoffs as sampled outcomes. Repeated execution with declared inputs
-  gives the same native event order. Use the frozen observation/identity/time
-  contract; reject unsupported simultaneous, stale, duplicate, cancellation or
-  delayed-effect operations before mutation until separately implemented. Bound
-  zero-time loops explicitly. This leaf does not qualify all lifecycle features,
-  stochastic stream isolation or checkpoint resume. The adapter depends on game
-  core and Kairos; static solving stays independent and still passes T17.02.
-
-### [ ] T17.13 — reject semantically lossy Kairos/game conversions
-
-- Behavior: convert the supported game/runtime representation without silently
-  losing identity or changing the declared game semantics.
-- Depends on: T17.01 and T17.08; the source map supplies the exact legacy surface.
-- Execution: specialist, public conversion and compatibility contract.
-- Files (4): `crates/uogto-game-kairos/src/lib.rs`,
-  `crates/uogto-game-kairos/src/conversion.rs` (future),
-  `crates/uogto-game-kairos/tests/semantic_conversion.rs` (future),
-  `docs/architecture/game-semantic-conversion-v1.md` (future).
-- Check: `cargo test --locked -p uogto-game-kairos --test semantic_conversion`
-  (future target). Preserve specification/instance/session/trace namespaces and
-  full generational entity/event handles; reject collisions, unknown identities
-  and stale generations. Round-trip the supported profile and reject unmapped
-  chance-zero, payoff-completeness or tie-selection semantics. Never silently
-  discard information sets. A deliberate semantic change requires a new profile
-  and consumer decision. Only consumers using this conversion require its receipt.
-
-### [ ] T17.14 — expose only the declared player observation to a live policy
-
-- Behavior: construct a policy input containing only the player's permitted
-  information and legal actions for the selected executable profile.
-- Depends on: T17.01; T17.17 additionally applies when information sets are claimed.
-- Execution: specialist, game information and public policy contract.
-- Files (4): `crates/uogto-game-core/src/lib.rs`,
-  `crates/uogto-game-core/src/observation.rs` (future),
-  `crates/uogto-game-core/tests/policy_observation.rs` (future),
-  `docs/architecture/policy-observation-v1.md` (future).
-- Check: `cargo test --locked -p uogto-game-core --test policy_observation`
-  (future target). Two hidden states with the same lawful observation yield the
-  same policy input/legal-action set; opponent-private values and full-world
-  references cannot leak through it. Bind session, player/information-set and
-  observation revision, rejecting unsupported information structures explicitly.
-  Offline solvers may inspect the mathematical game without granting that access
-  to an acting policy. A static solver with no live policy API need not wait here.
-
-### [ ] T17.15 — isolate solver exploration from simulation random streams
-
-- Behavior: keep exogenous simulation draws invariant when solver exploration
-  or its iteration budget changes under the declared coupling policy.
-- Depends on: T17.08 and T17.13 for stable runtime identity mapping.
-- Execution: specialist, RNG and comparison semantics.
-- Files (4): `crates/uogto-game-kairos/src/lib.rs`,
-  `crates/uogto-game-kairos/src/randomness.rs` (future),
-  `crates/uogto-game-kairos/tests/rng_isolation.rs` (future),
-  `docs/validation/game-rng-isolation.md` (future).
-- Check: `cargo test --locked -p uogto-game-kairos --test rng_isolation`
-  (future target). Use native purpose/identity streams and record algorithm,
-  stream/distribution versions and the intended strategy/draw coupling. Changed
-  solver budgets, reordered construction and policy branches preserve declared
-  exogenous draws; intentionally independent streams remain distinct. The
-  RNG-isolation regression must consume both exploration and exogenous streams
-  using an explicit exploratory or stochastic fixture, so it distinguishes
-  stream isolation from a fixture that draws nothing. Static
-  expectation-based solving draws nothing. A future stochastic static solver
-  receives an explicit RNG/configuration without a Kairos dependency; it must
-  not borrow a simulation-global stream. A shared seed alone is not this oracle.
-
-### [ ] T17.16 — restore qualified policy and native state for causal replay
-
-- Behavior: resume the supported game execution from one checkpoint with the
-  same subsequent causal events and outcomes as uninterrupted execution.
-- Depends on: T17.08 and T17.15.
-- Execution: specialist, state ownership and replay.
-- Files (4): `crates/uogto-game-kairos/src/lib.rs`,
-  `crates/uogto-game-kairos/src/checkpoint.rs` (future),
-  `crates/uogto-game-kairos/tests/policy_resume.rs` (future),
-  `docs/validation/game-policy-resume.md` (future).
-- Check: `cargo test --locked -p uogto-game-kairos --test policy_resume`
-  (future target). Restore live policy state, identity mapping, native state and
-  qualified RNG checkpoints together; a sibling branch remains isolated. Keep
-  frozen offline training provenance distinct from live replay state. Reject
-  incompatible versions or unsupported mutable policy state before resuming;
-  matching a solver's diagnostic trace alone does not establish replay.
-
-### [ ] T17.17 — validate an ECS-independent information-set representation
-
-- Behavior: validate the declared finite information-set graph without importing
-  Kairos storage or treating ontology labels as implemented semantics.
-- Depends on: T17.01 and the UOGTO executable-profile contract.
-- Execution: specialist, extensive-game representation.
-- Files (4): `crates/uogto-game-core/src/lib.rs`,
-  `crates/uogto-game-core/src/information_sets.rs` (future),
-  `crates/uogto-game-core/tests/information_sets.rs` (future),
-  `docs/architecture/game-information-contract-v1.md` (future).
-- Check: `cargo test --locked -p uogto-game-core --test information_sets`
-  (future target). Check player/namespace ownership, consistent legal actions
-  within each information set and the declared recall/observation rules. Reject
-  unsupported imperfect recall and invalid memberships. The current `Game` has
-  no information-set representation; retain its bounded perfect-information
-  profile while this extension is pending. CFR acceptance follows in T17.07.
-
-## Phase D — real application consumers
-
-### [ ] T17.09 — qualify a first real static application game
-
-- Behavior: execute one real application game against the qualified static
-  artifacts, retaining its model/payoffs/policy in the application.
-- Depends on: T17.03; consumer-local track and API inventory. Require a numerical
-  leaf only for a method actually used by the case, not all T17.04–T17.07.
-- Execution: local against the agreed contracts; a changed public contract
-  returns to the relevant specialist leaf.
-- Files (at most 5, future consumer scope): selected application's game adapter,
-  focused integration test, dependency manifest, lockfile and acceptance receipt.
-  Resolve exact paths in its owning track before claiming. The reimbursement
-  application or CareOps is a candidate; existing manifest declarations without
-  executed generic game calls do not qualify either.
-- Check: consumer-local Cargo test target must be declared after that inventory;
-  this track asserts no existing consumer integration target. The receipt must
-  contain the actual `cargo test --locked -p <resolved-package> --test
-  <resolved-target>` command and nonzero test count, package hashes, model case,
-  independent reference outputs and the supported capability/profile. Execute
-  the real model outside the provider checkout using T17.03's artifacts. Static
-  qualification needs no Kairos receipt; a native claim additionally needs
-  T17.08 and the conversion/RNG/resume leaves its selected features use. Valuation
-  units/perspective checks belong to this consumer, not a blanket dependency on
-  the reimbursement port T17.11. This is a future acceptance gate.
-
-### [ ] T17.10 — qualify a second distinct real static application game
-
-- Behavior: execute a second actual application's game using the same static
-  artifacts, retaining its domain model and payoff construction locally.
-- Depends on: T17.03; consumer-local track and API inventory. Only the selected
-  method/features add their numerical or native acceptance prerequisites.
-- Execution: local against the agreed contracts.
-- Files (at most 5, future consumer scope): selected application's game adapter,
-  focused integration test, dependency manifest, lockfile and acceptance receipt.
-  Resolve exact paths in its owning track before claiming. Innovate's G01–G04
-  programme is a candidate and retains its owner; this leaf does not take over
-  PR 570. The two consumer leaves can proceed independently.
-- Check: declare the consumer-local Cargo target after inventory; record the
-  actual `cargo test --locked -p <resolved-package> --test <resolved-target>`
-  command, nonzero test count, artifact hashes, application case, and independent
-  expected result. Require a distinct real application identity from T17.09,
-  not another wrapper around the same case. Reimbursement plus Innovate is an
-  eligible pair once both execute their models; CareOps is not mandatory for
-  that pair. A static case needs no dynamic adapter or unrelated numerical
-  method. Apply T17.09's capability-specific receipt rules. This is a future
-  target, not evidence of a present integration.
-
-### [ ] T17.11 — reject incompatible valued-payoff inputs at the application port
-
-- Behavior: reject a payoff input whose valuation unit or perspective differs
-  from the consumer's declared contract before invoking the generic solver.
-- Depends on: T17.01; preserve HEOR valuation and Voiage VOI ownership.
-- Execution: specialist, public valuation/decision interface; do not silently
-  resolve economic interpretations or insert valuation algorithms into game core.
-- Files (4): `crates/new-drug-reimbursement-game/src/lib.rs`,
-  `crates/new-drug-reimbursement-game/tests/payoff_input_contract.rs` (future),
-  `docs/architecture/payoff-input-contract.md` (future),
-  `fixtures/conformance/payoff-input-v1.json` (future).
+- Depends on: Paignia T17.01's actual result contract and the selected numerical
+  method; missing fields return to that provider owner instead of being invented
+  in this application. This is not a new generic result implementation here.
+- Files (5): `crates/new-drug-reimbursement-game/src/lib.rs`,
+  `crates/new-drug-reimbursement-game/src/payoff_input.rs`,
+  `crates/new-drug-reimbursement-game/src/paignia_acceptance.rs`,
+  `crates/new-drug-reimbursement-game/tests/paignia_result_contract.rs`, and
+  `docs/architecture/paignia-result-acceptance.md`.
 - Check: `cargo test --locked -p new-drug-reimbursement-game --test
-  payoff_input_contract` (future target). Matching declared units/perspectives
-  pass through; incompatible inputs fail without an implicit conversion. Inputs
-  retain valuation provenance; this does not qualify a HEOR or VOI method.
+  paignia_result_contract`. Reject unsupported/nonconverged results and
+  incomplete catalogues for a requested exhaustive claim; neither means an
+  economic zero or proof that no equilibrium exists. Preserve game class,
+  information structure, solution concept, algorithm/version, tolerance,
+  residuals where defined, selection and completeness. Noisy choice, inertia,
+  learning and solver restart frequency must not silently become Nash predictions
+  or behavioural probabilities. Independent references allow legitimate corrected
+  results rather than forcing parity with a flawed historical seed.
+- Candidate evidence: the valued-payoff path admits the exact solver identity
+  and one completed policy. Five native contract tests distinguish structurally
+  valid failed statuses, an exhaustive claim, a foreign solver run, missing
+  choices and an unsupported algorithm version. The broader consumer receipt
+  remains in T17.09.artifact.
 
-## Phase E — bounded evidence and extraction eligibility
+#### Future slice T17.09.observation — enforce the case's lawful policy input
 
-### [ ] T17.12 — require two real consumers for repository-extraction eligibility
+- Conditional on: a case claiming hidden information or live/dynamic policy;
+  depend on Paignia T17.14/.17 and, for paired native streams, T17.15. Do not add
+  these as blanket prerequisites for the existing static perfect-information case.
+- Files (4): `crates/new-drug-reimbursement-game/src/lib.rs`,
+  `crates/new-drug-reimbursement-game/src/policy_input.rs` (future),
+  `crates/new-drug-reimbursement-game/tests/lawful_policy_input.rs` (future),
+  `fixtures/conformance/paignia-lawful-observation-v1.json` (future).
+- Check: `cargo test --locked -p new-drug-reimbursement-game --test
+  lawful_policy_input` (future). Two worlds with equal lawful observations and
+  legal actions yield equal inputs/actions under matched policy randomness.
+  A payer's private threshold, another firm's private costs and private-derived
+  action-mask leaks are negative controls. Offline full-game access grants no
+  live-policy access. Solver exploration must preserve paired exogenous draws
+  under the selected coupling. Separately solving fully observed hidden states
+  and averaging their outcomes is not an information-consistent policy/game.
 
-- Behavior: report extraction as ineligible until two distinct real consumer
-  receipts identify the same qualified static artifacts and passing profile.
-- Depends on: T17.03, T17.09 and T17.10. Numerical/native receipts apply only to
-  the supported capabilities claimed by the artifacts and consumer cases.
-- Execution: local evidence validation; reuse the numerical/public-contract
-  reviews already recorded instead of requesting repeated human approval.
-- Files (4): `scripts/validate_game_consumer_evidence.py` (future),
-  `tests/test_game_consumer_evidence.py` (future),
-  `docs/validation/game-consumers.json` (future), `extraction-manifest.json`.
-- Checks: `python -m unittest discover -s tests -p
-  'test_game_consumer_evidence.py'` (future suite), `python
-  scripts/validate_game_consumer_evidence.py` (future guard), and
-  `cargo test --locked -p uogto-game-core -p uogto-game-solve`.
-  Reject duplicated application identities, mismatched artifacts/profiles,
-  toy-only cases, absent/failed receipts and advertised capabilities without
-  their method evidence. Accept two real static consumers, including the
-  reimbursement application plus Innovate, without requiring optional Kairos
-  integration, T17.11 or every future algorithm. Record S01–S04 individually as
-  supported with evidence, explicitly unsupported/pending, or withdrawn with a
-  replacement decision; omission is not allowed. Pending excluded methods keep
-  their owners and completion tasks open. This bounded eligibility report does
-  not close the whole track, create a repository, publish packages or change
-  pins. Full track closure still requires its remaining obligations and quality
-  gates; the first useful static package does not wait for that broader closure.
+#### T17.09.artifact — accept a real case outside the provider checkout
 
-## Evidence and rollback
+- Depends on: provider T17.03's actual artifacts and the case-specific result
+  contract. Use independent expected results, declared unsupported cases and
+  solver/version identity; do not count the local synthetic fixture as the full
+  real-model or second-application receipt.
+- The application-owned [finite Chapter 8 model](../../../docs/architecture/paignia-chapter8-application.md)
+  applies the existing fixed-budget valuation to each offer and uses the
+  admitted Paignia policy to recover the reimbursement decision. Six tests check
+  the independent equation 8.2 result, an off-threshold menu, rejection, invalid
+  inputs, reciprocal overflow and near-tie order invariance. The model uses the
+  maintained Chapter 8 example with explicitly synthetic inputs.
+- The verifier stages the path dependencies and its resolved lock outside the
+  checkout. The normal application uses its reviewed immutable Git pins.
+- Check: `python -m unittest discover -s tests -p
+  'test_paignia_consumer_artifact.py'` and `python
+  scripts/validate_paignia_consumer.py`. Execute the real native case
+  with provider checkout unavailable; bind artifact/hash/lock/feature closure,
+  nonzero tests and declared profile. Reject duplicate application IDs,
+  source-tree-only claims or mismatched artifacts. Paignia T17.02/.03/.12 own
+  minimal/default/advertised-extra and build/transitive isolation plus the
+  two-real-consumer release gate; no duplicate provider guard is created here.
+- Accepted artifact evidence: [receipt](../../../docs/validation/paignia-consumer-receipt.json)
+  and [execution log](../../../docs/validation/receipts/t17-reimbursement-chapter8.log).
+  The model at `63a3801d378e04f59fec4124e67281f7cbba0b94` passed all six tests
+  on Rust 1.75.0 against the qualified `bd880dd` archives. The same macOS policy
+  denied source and Git cache reads and network access during resolution,
+  compilation and tests. The log retains the resolved paths, feature sets and
+  exact lock. It covers the declared synthetic case and static profile.
 
-Each completed leaf records exact provider/consumer revisions, changed files,
-commands, test counts, and review findings in its local evidence receipt. Failed
-scientific controls remain visible. Mark a leaf complete only after its behavior
-and acceptance evidence exist. A numerical implementation failure preserves an
-explicit unsupported status and requires its supported replacement decision;
-moving files or changing labels never supplies validation evidence.
+### [x] T17.11 — reject incompatible valued-payoff inputs at the application port
 
-Rollback uses a normal revert or the last qualified package/adapter revision,
-retaining original algorithm/output versions for reproducibility. This planning
-change creates no runtime artifact to roll back and authorizes no repository
-extraction or pin update.
+- Behavior: reject a payoff whose unit or perspective differs from the declared
+  consumer contract before invoking Paignia; preserve valuation provenance.
+- Depends on: Paignia T17.01 contract. HEOR valuation and Voiage VOI keep their
+  own owners; no valuation algorithm moves into generic core or Kairos.
+- Files (5): the application's `src/lib.rs` module binding, `src/payoff_input.rs`,
+  `tests/payoff_input_contract.rs`, `tests/paignia_static_game.rs`, and
+  [the payoff input contract](../../../docs/architecture/payoff-input-contract.md).
+  The typed Rust fixture in `payoff_input_contract.rs` supplies the planned
+  conformance cases with a distinct provenance revision for every payoff.
+- Check: `cargo test --locked -p new-drug-reimbursement-game --test
+  payoff_input_contract --test paignia_static_game`. The six port cases
+  and the existing finite offer case pass against the versioned Paignia
+  static contract at `bd880dd756d2ba56cc5f479bc078cea31b53c1d1`.
+  The real artifact and extended Voiage receipts remain separate.
+
+#### T17.11.metric — preserve the declared information-value meaning
+
+- Depends on: the application's valuation contract and accepted Voiage SI01–SI04
+  / signed-social inputs. This application supplies data/meaning; Voiage owns
+  conventional EVPI/EVSI and information-value arithmetic. Do not add an evaluator.
+- Implementation: `crates/new-drug-reimbursement-game/src/voiage_input.rs`
+  reuses the valued-payoff basis and binds a report to its declared metric,
+  design, comparator, actor, unit, perspective and valuation revision.
+  The request retains information use, policy selection, welfare assumptions,
+  transfers and resource costs.
+- Check: `cargo test --locked -p new-drug-reimbursement-game --test
+  voiage_input_contract`. Preserve recipient, timing, disclosure,
+  commitments, observation model and equilibrium selection. Conventional
+  EVPI/EVSI, research net benefit, strategic information value and social
+  information value retain distinct labels. Preserve signed reference values,
+  explicit welfare assumptions and transfer-versus-resource accounting; reject
+  implicit clipping or incompatible metric/perspective substitution.
+- The [synthetic conformance fixture](../../../fixtures/conformance/voiage-input-contract-v1.json)
+  runs through the installed Voiage API. The declared-response comparison
+  keeps the recipient's value of −2. With an internal transfer of 1 and a
+  resource cost of 0.5, the separate social comparison gives 1.5.
+  The [accepted SI03 adapter](https://github.com/edithatogo/voiage/pull/1386)
+  admits the qualified static policy used in the application pilot below.
+
+#### T17.11.identities — keep simulation noise out of parameter learning
+
+- Depends on: the accepted input identity contract and T17.11.metric; Voiage
+  supplies the independent arithmetic oracle and precision/budget contract.
+- Implementation: the [application sampling contract](../../../docs/architecture/voiage-input-identities.md)
+  binds every recorded paired draw to its producer run and the full declared
+  parameter, model, equilibrium, measurement and replicate coordinates.
+- Check: `cargo test --locked -p new-drug-reimbursement-game --test
+  voiage_replicate_identity`. Preserve parameter, model, equilibrium,
+  measurement and simulation-replicate identities. One parameter state with
+  replicates A=[-1,1] and B=[1,-1] has conditional means and parameter EVPI 0;
+  mislabelling replicates as parameter draws yields the invalid value 1. Reject
+  that mislabelling and preserve the truthful valuation/identity input to
+  Voiage. Report Monte Carlo precision and inner/outer budgets; do not implement
+  a second VOI calculation or treat numerical noise as learnable uncertainty.
+
+#### T17.11.pilot — compare synthetic reimbursement evidence regimes
+
+The application example commits the firm to price 5 with a production resource
+cost of 2. The institution can respond after disclosure of either of two equally
+likely evidence states with health gains of 9 and 1. The declared shadow price
+of 1 converts the application's net health benefit to the common synthetic
+monetary unit. Paignia selects reimbursement in the favourable state and
+withholding in the adverse state. The firm has already committed its price, so
+the disclosed signal conditions the only player's decision at that stage.
+
+The signed changes below use a fixed undisclosed reimbursement commitment as
+the comparator. The price is already accounted for in both parties' payoffs.
+The research arm assigns a separate resource cost of 0.75 to the sponsor.
+Disclosure-only uses the same synthetic signal from an existing report.
+
+| Regime | Institution | Firm | Sponsor | Declared welfare |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed response after disclosure | 0 | 0 | 0 | 0 |
+| Research only | 0 | 0 | −0.75 | −0.75 |
+| Disclosure only | +2 | −1.5 | 0 | +0.5 |
+| Research with a recomputed disclosed response | +2 | −1.5 | −0.75 | −0.25 |
+
+The installed Voiage evaluator reproduced the independent ledger and selected
+disclosure-only. Exhaustive evaluation of a one-world approximation gave
+wrong-design probability 0.5, expected decision regret 0.25 and mean absolute
+value error 0.5. A sample of the favourable world leaves disclosure tied with
+the fixed response and selects the baseline under the declared tie rule.
+This benchmark scores errors against the exact two-world comparison. A measured
+macOS run including interpreter and import time took 1.54 seconds and reached
+311,148,544 bytes maximum resident memory.
+
+The native application example ran on Rust 1.75.0 using both exact Paignia
+`bd880dd` archives with default features disabled. The isolated run denied
+network, the source checkouts and the Cargo Git cache. It reproduced the
+normal locked run byte for byte with native report SHA-256
+`380efb2eed3d8ca5849aa32884efee485409cce69a757ac7a1172757708a7696`.
+The installed evaluation uses a wheel from the tree accepted in
+[Voiage #1386](https://github.com/edithatogo/voiage/pull/1386).
+Both stale native bytes and an observation-inconsistent choice failed.
+The case is synthetic and retains the existing Atlas and domain-review gates
+for empirical work. [Qualified package handoff](https://github.com/edithatogo/paignia/blob/a09c3f8359363b228154c9e07af20a36bf0dcd4e/docs/validation/receipts/t17-bd880dd-handoff.json)
+
+The active application now pins signed Paignia 0.1.0. Its report carries the
+provider revision and the actual backward-induction version `1.0.1`.
+Admission checks both Cargo pins against the signed package handoff.
+The historical report remains replayable under its recorded provenance when
+its exact SHA-256 matches the archived result.
+
+To replay the active locked-source route, set `VOIAGE_PILOT_PYTHON` to a
+qualified Python 3.15.2 environment with an installed Voiage SI03 wheel that
+accepts the signed Paignia algorithm revision.
+
+```sh
+cargo +1.75.0 run --locked --example reimbursement_evidence_pilot > target/evidence-policy.tsv
+policy_sha=$(shasum -a 256 target/evidence-policy.tsv | cut -d ' ' -f 1)
+"$VOIAGE_PILOT_PYTHON" -I scripts/verify_reimbursement_information_pilot.py \
+  target/evidence-policy.tsv "$policy_sha" > target/evidence-pilot.json
+```
+
+The synthetic application pilot belongs to chat
+`01a1f635-4bc4-73f0-b6f2-2d2541bb46a0` in
+`/Volumes/PortableSSD/GitHub/reimbursement-t17-voiage-boundary`.
+Its scope covers the example, the installed verification script and this
+plan entry. Its native operation is the isolated package replay. After hosted
+verification, the receiving step is the Paignia T17.11 evidence reconciliation.
+
+### Existing strategic-pilot observation handoff
+
+[PR #103](https://github.com/edithatogo/new-drug-reimbursement-game/pull/103)
+retains its application implementation owner. Its selected consumer cases must
+keep medicines scripts, quantities, spending and treated stock distinct, and
+consider supply intervals, coding and coverage changes as observation-process
+candidates rather than automatic adoption/abandonment effects. Preserve
+physical effective dates and known-at dates for lawful historical forecasts.
+Innovate owns generic utilisation/innovation/observation methods; Atlas owns
+source/terminology qualification; this application owns payer/manufacturer,
+eligibility and economic assumptions. Missing indication, patient count and
+private use must not be inferred from aggregate PBS records. Link those
+case-specific receipts here when claimed; do not create a duplicate pilot track
+or make the entire medicines programme gate the existing bounded static case.
+
+## Stable ownership handoff
+
+| Original IDs | Canonical owner | Status |
+|---|---|---|
+| T17.01, .02, .03 | Paignia | Generic contract, dependency isolation and artifact qualification remain open. |
+| T17.04, .05, .06, .07 | Paignia; Kairos source-side register retained | S01 RK4, S02 mixed Nash, S03 CE and S04 CFR/CFR+ remain open. |
+| T17.08 | Paignia | Optional Kairos adapter; independent of static solving. |
+| T17.09 | This application | Active immutable consumer work above; release acceptance open. |
+| T17.10 | Selected second consumer / Innovate G01–G04 | Its own real case and matching-artifact receipt; not a local duplicate task. |
+| T17.11 | This application | Valued-payoff contract and bounded application pilot qualified. |
+| T17.12 | Paignia | Two real consumer receipts for bounded package release eligibility. |
+| T17.13, .14, .15, .16, .17 | Paignia | Conversion, lawful observation, RNG isolation, replay and information sets remain open. |
+
+PN01 maps to provider T17.01/.03, PN02 to application T17.09 and provider
+T17.03, PN03 to provider T17.01/.04–.07/.13 and PN04 to consumer
+T17.09/.10 and provider T17.12. Repository creation occurred by user
+direction; the original future-extraction gate now concerns bounded release
+eligibility, without waiving artifact or consumer requirements. Rollback uses
+an actually qualified immutable provider revision; source ownership stays with
+Paignia. Restore historical code only through an explicit ordinary revert,
+never silently as a second supported core.
+
+## T17-P: Downstream game intake policy — 22 November 2026
+
+- [x] Register the UOGTO/Paignia intake contracts and canonical dispositions in
+  agent and contributor instructions, with separate semantic and implementation
+  evidence; verify this bounded documentation change locally.
+
+Base: `dab9bde089a3e315edad19cd8f4b223c198e0b37`.
+Allowed files: `AGENTS.md`, `CONTRIBUTING.md` and this plan.
+The [intake rule](../../../CONTRIBUTING.md#game-capability-intake) links both
+upstream contracts and uses the same key for existing support, demonstrated
+gaps or explicit pending assessments. Domain data, assumptions, payoff
+construction and calibration retain their existing ownership.
+
+This policy step leaves T17 ownership and existing receipts unchanged. It does
+not claim new provider support, consumer qualification, valued-payoff acceptance
+or release eligibility.
+
+Local verification: the standard-library documentation check validated both
+new local links/anchors, canonical upstream pointers and per-provider
+dispositions, changed-file scope and EOF newlines. Scoped `git diff HEAD --check`
+and staged `git diff --cached --check` passed. `python scripts/validate_scope.py`
+also passed. No runtime tests were run for this documentation-only change.
+No runtime or dependency changes are part of this step. Remote publication,
+upstream-document availability and hosted checks remain pending integration.

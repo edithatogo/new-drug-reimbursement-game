@@ -1,0 +1,20 @@
+name: Community standards
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  community-standards:
+    name: community-standards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Audit community standards
+        uses: edithatogo/repository-standards/.github/actions/community-standards@c94109daaf7cecf29c678c6184d954aa08aa47a6 # main

@@ -23,6 +23,12 @@
       "name": "Reimbursement Atlas",
       "repository": "https://github.com/edithatogo/reimbursement-atlas",
       "revision": "c73d34dacae2f907a0eac399da8e6f43ce8d00ca"
+    },
+    {
+      "license_decision": "Apache-2.0; original contributor attribution retained in package LICENSE/NOTICE",
+      "name": "Paignia",
+      "repository": "https://github.com/edithatogo/paignia",
+      "revision": "a04a19da06cc50e310a172574ed66f62000b891a"
     }
   ],
   "open_decisions": [],
@@ -31,26 +37,24 @@
     "name": "new-drug-reimbursement-game",
     "python_optional_dependencies": {
       "dev": [
-        "basedpyright==1.39.10",
-        "build==1.5.0",
-        "matplotlib==3.11.1",
+        "basedpyright==1.40.2",
+        "build==1.6.1",
+        "matplotlib==3.11.2",
         "numpy>=2.0",
         "pytest-cov==7.1.0",
         "pytest==9.1.1",
-        "ruff==0.16.3",
-        "ty==0.0.73"
+        "ruff==0.17.5",
+        "ty==0.0.115"
       ],
       "voiage": [
-        "voiage"
+        "voiage==3.1.0"
       ]
     },
     "python_runtime_dependencies": [],
     "rust_license": "Apache-2.0",
     "rust_version": "1.75",
     "rust_workspace_members": [
-      "crates/new-drug-reimbursement-game",
-      "crates/uogto-game-core",
-      "crates/uogto-game-solve"
+      "crates/new-drug-reimbursement-game"
     ],
     "version": "0.4.0"
   },
