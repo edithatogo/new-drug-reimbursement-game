@@ -37,14 +37,13 @@
     "name": "new-drug-reimbursement-game",
     "python_optional_dependencies": {
       "dev": [
-        "basedpyright==1.40.2",
         "build==1.6.1",
         "matplotlib==3.11.2",
         "numpy>=2.0",
         "pytest-cov==7.1.0",
         "pytest==9.2.0",
         "ruff==0.17.8",
-        "ty==0.0.115"
+        "ty>=1.5.0,<2"
       ],
       "voiage": [
         "voiage==3.1.0"
