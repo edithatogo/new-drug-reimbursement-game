@@ -9,7 +9,7 @@
     ".github/ISSUE_TEMPLATE/bug_report.md": "1e8fdba4c9a3441dec8d8cec77410a1f8d8f87deabc70e5f21ab9b6c46ef672a",
     ".github/ISSUE_TEMPLATE/feature_request.md": "9bc7f070f41117b6829eff526e537da9823240531257bc8af8a75f65cc1bbe6f",
     ".github/pull_request_template.md": "bd3cff8fbdaab58dfd58ca93862cc4a2be180c0d93137dffd4ce7f157e840cec",
-    ".github/workflows/ci.yml": "5a111eb78f972f9e68e684514c156d0954110177d2c3633d1f0cad977e04f985",
+    ".github/workflows/ci.yml": "5ff7a18d98c38829a9d1bcfdff0c5e6fa6b60c8d147a850582a89465220c9f0a",
     ".github/workflows/dependency-review.yml": "5ca5012c5c1b446a20840d7c4cb5d813c277e095bb1eff3eac73bf414dbe9d27",
     ".github/workflows/sbom.yml": "b00a17c64523d35ef7002956b8210270f393adb023660e6e19dd34886cde929a",
     ".github/workflows/scorecard.yml": "36a8bb8cad93e30ae3659995fa7aa12a30a771f017b65b7b2715551a8c7ca69e",
