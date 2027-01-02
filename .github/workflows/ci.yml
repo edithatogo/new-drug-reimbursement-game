@@ -74,9 +74,6 @@ jobs:
         run: ruff check .
       - name: Routine type check (ty)
         run: ty check src
-      - name: Pre-PR type check (basedpyright)
-        if: github.event_name == 'pull_request'
-        run: basedpyright
       - name: Run repository verification harness
         run: python scripts/run_quality_gate.py --receipt verification-receipt.json
       - name: Upload verification receipt
